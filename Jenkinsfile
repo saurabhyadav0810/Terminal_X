@@ -1,21 +1,16 @@
 
 pipeline {
     agent any
-
     environment {
         AWS_REGION = 'ap-south-1'
-
         ECR_REGISTRY = '091746542059.dkr.ecr.ap-south-1.amazonaws.com'
         ECR_REPO = '091746542059.dkr.ecr.ap-south-1.amazonaws.com/terminalx'
-
         IMAGE_TAG = "${BUILD_NUMBER}"
-
         CLUSTER_NAME = 'terminalx-cluster'
         SERVICE_NAME = 'terminalx-task-service-hz53ewt8'
     }
 
     stages {
-
         stage('Clone Repository') {
             steps {
                 git branch: 'main',
@@ -71,7 +66,6 @@ pipeline {
         success {
             echo 'Terminal_X successfully deployed!'
         }
-
         failure {
             echo 'Pipeline failed. Check the console output.'
         }
